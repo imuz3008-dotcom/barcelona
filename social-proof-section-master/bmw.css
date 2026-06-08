@@ -1,0 +1,181 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 15px;
+  min-height: 100vh;
+  background-color: #ffffff;
+  /* Orqa fondagi shaffof shakllar (ixtiyoriy, agar rasmlari bo'lsa) */
+  background-image: url('./images/bg-pattern-top-desktop.svg'), url('./images/bg-pattern-bottom-desktop.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position: top left, bottom right;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1110px;
+  width: 100%;
+}
+
+/* 2. YUQORI QISM (Sarlavha va Reytinglar bloki) */
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 70px;
+  gap: 40px;
+}
+
+.intro {
+  max-width: 450px;
+}
+
+.intro h1 {
+  color: #502050; /* To'q binafsha */
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.intro p {
+  color: #937b93; /* Kulrang-binafsha */
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Reyting qutilari */
+.ratings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 540px;
+}
+
+.rating-box {
+  background-color: #f7f2f7; /* Och pushti-kulrang fon */
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 30px;
+  border-radius: 8px;
+  width: 85%;
+}
+
+.rating-box p {
+  color: #502050;
+  font-weight: 700;
+}
+
+.stars {
+  letter-spacing: 4px;
+}
+
+/* Zinapoya (Stairs) effekti uchun surish */
+.rating-1 { align-self: flex-start; }
+.rating-2 { align-self: center; }
+.rating-3 { align-self: flex-end; }
+
+
+/* 3. PASTKI QISM (Izoh kartalari) */
+.testimonials-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  height: 266px; /* Kartalar turlicha siljishi uchun umumiy balandlik */
+}
+
+.card {
+  background-color: #502050;
+  color: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  height: fit-content;
+}
+
+/* Kartalarni pastga bosqichma-bosqich surish */
+.card-1 { transform: translateY(0); }
+.card-2 { transform: translateY(16px); }
+.card-3 { transform: translateY(32px); }
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 25px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.user-info h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.user-info .status {
+  color: #ee68a1; /* Och pushti rang */
+  font-size: 14px;
+  display: block;
+  margin-top: 4px;
+}
+
+.comment {
+  line-height: 1.6;
+  color: #f7f2f7;
+  font-size: 14px;
+}
+
+
+/* 4. RESPONSIVE (Telefon ekrani uchun moslashuvchanlik) */
+@media (max-width: 900px) {
+  body {
+    background-position: top center, bottom center;
+  }
+
+  .top-section {
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .intro h1 {
+    font-size: 36px;
+  }
+  
+  .rating-box {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-self: center;
+    text-align: center;
+  }
+  
+  .testimonials-section {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 20px;
+  }
+  
+  .card-1, .card-2, .card-3 {
+    transform: translateY(0); /* Mobil ekranda surilishlar shart emas */
+  }
+}
+
+/* Footer qismi (Pastdagi mualliflik yozuvi uchun) */
+.attribution {
+  margin-top: 40px;
+}
